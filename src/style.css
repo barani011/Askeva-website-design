@@ -45,12 +45,17 @@ body {
   margin: 0 auto;
 }
 
-h1, h2, h3 {
-  color: var(--dark-bg);
-  margin-bottom: 1rem;
-  letter-spacing: -0.5px;
-  text-rendering: optimizeLegibility;
-}
+.page.home {
+  background: radial-gradient(circle at top left, rgba(37,99,235,0.10), transparent 26%),
+              radial-gradient(circle at bottom right, rgba(124,58,237,0.10), transparent 30%);
+  border-radius: 30px;
+ }
+
+.page.contact {
+  background: linear-gradient(180deg, rgba(6,182,212,0.05), rgba(255,255,255,0.95));
+  border-radius: 30px;
+ }
+
 
 /* --- Navbar --- */
 .navbar {
@@ -91,11 +96,47 @@ h1, h2, h3 {
 
 /* --- Hero Section --- */
 .hero-banner {
-  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-  padding: 6rem 2rem;
-  text-align: center;
-  border-bottom: 1px solid #e5e7eb;
-}
+   position: relative;
+   overflow: hidden;
+   background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+   padding: 6rem 2rem;
+   text-align: center;
+   border-bottom: 1px solid rgba(229,231,235,0.8);
+ }
+ 
+ .hero-banner::before,
+ .hero-banner::after {
+   content: '';
+   position: absolute;
+   border-radius: 50%;
+   filter: blur(60px);
+   opacity: 0.55;
+ }
+ 
+ .hero-banner::before {
+   width: 420px;
+   height: 420px;
+   background: rgba(37,99,235,0.2);
+   top: -120px;
+   left: -100px;
+ }
+ 
+ .hero-banner::after {
+   width: 340px;
+   height: 340px;
+   background: rgba(124,58,237,0.18);
+   bottom: -130px;
+   right: -90px;
+ }
+ 
+ .hero-overlay {
+   position: absolute;
+   inset: 0;
+   background-image: radial-gradient(circle at 20% 40%, rgba(255,255,255,0.25), transparent 22%),
+                     radial-gradient(circle at 75% 20%, rgba(255,255,255,0.18), transparent 18%),
+                     radial-gradient(circle at 60% 75%, rgba(6,182,212,0.14), transparent 15%);
+   pointer-events: none;
+ }
 
 .hero-banner h1 {
   font-size: 3rem;
@@ -413,6 +454,18 @@ button[type="submit"]:hover {
   }
 }
 
+/* --- Page Background Accents --- */
+.page.home {
+  background: radial-gradient(circle at top left, rgba(37,99,235,0.10), transparent 26%),
+              radial-gradient(circle at bottom right, rgba(124,58,237,0.10), transparent 30%);
+  border-radius: 30px;
+}
+
+.page.contact {
+  background: linear-gradient(180deg, rgba(6,182,212,0.05), rgba(255,255,255,0.95));
+  border-radius: 30px;
+}
+
 /* --- Contact Page Styles --- */
 .contact-header {
   text-align: center;
@@ -434,15 +487,26 @@ button[type="submit"]:hover {
   border: 1px solid rgba(37,99,235,0.06);
 }
 
-.company-address.card {
+.company-address.card,
+.company-info {
   padding: 1.5rem;
   background: linear-gradient(180deg, rgba(37,99,235,0.03), rgba(99,102,241,0.01));
   border-radius: 12px;
   text-align: left;
 }
 
+.company-info h3,
 .company-address h4 {
   margin-top: 1rem;
+}
+
+.company-info p {
+  margin-bottom: 1rem;
+  color: var(--text-light);
+}
+
+.company-info p strong {
+  color: var(--dark-bg);
 }
 
 .address-cta {

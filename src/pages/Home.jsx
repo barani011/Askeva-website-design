@@ -5,6 +5,7 @@ function Home() {
   return (
     <div className="page home">
       <section className="hero-banner">
+        <div className="hero-overlay"></div>
         <div className="hero-inner">
           <h1>FXtech Solutions</h1>
           <p className="hero-sub">We design and build scalable web products that drive growth for businesses.</p>

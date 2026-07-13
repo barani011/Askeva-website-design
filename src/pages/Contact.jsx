@@ -72,7 +72,13 @@ function Contact() {
           {status && <p style={{ marginTop: '1rem', fontWeight: '600' }} aria-live="polite">{status}</p>}
         </form>
         
-        {/* Company info omitted for brevity, keep your existing HTML here */}
+        <aside className="company-info card">
+          <h3>Company Details</h3>
+          <p><strong>Address</strong><br />123 Tech Park, Tirunelveli, Tamil Nadu, India</p>
+          <p><strong>Phone</strong><br />+91 98765 43210</p>
+          <p><strong>Email</strong><br />hello@fxtech.example</p>
+          <p><strong>Hours</strong><br />Mon - Fri: 9:00 AM - 6:00 PM</p>
+        </aside>
       </div>
     </div>
   );
